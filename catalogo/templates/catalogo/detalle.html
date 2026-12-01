@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+{{ producto.nombre }}
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container mt-4">
+
+    <a href="{% url 'catalogo:inicio' %}"
+       class="btn btn-secondary mb-3">
+       Volver
+    </a>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h1>
+                {{ producto.nombre }}
+            </h1>
+
+            <h4 class="text-primary">
+                $ {{ producto.precio }}
+            </h4>
+
+            <p>
+                {{ producto.descripcion }}
+            </p>
+
+            {% if producto.disponible %}
+                <span class="badge bg-success">
+                    Disponible
+                </span>
+            {% else %}
+                <span class="badge bg-danger">
+                    Agotado
+                </span>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

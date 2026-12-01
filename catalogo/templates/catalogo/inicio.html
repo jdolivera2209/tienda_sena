@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Inicio
+{% endblock %}
+
+{% block contenido %}
+
+<h2 class="mb-4">
+    Productos
+</h2>
+
+<p class="text-muted">
+    Total productos: {{ pagina.paginator.count }}
+</p>
+
+<p class="text-muted">
+    Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}
+</p>
+
+<div class="row">
+
+    {% for p in pagina %}
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    {{ p.nombre }}
+                </h5>
+
+                <p class="card-text">
+                    $ {{ p.precio }}
+                </p>
+
+                <a href="{{ p.get_absolute_url }}"
+                   class="btn btn-primary mb-3">
+                    Ver más
+                </a>
+
+                <br>
+
+                {% if p.disponible %}
+                    <span class="badge bg-success">
+                        Disponible
+                    </span>
+                {% else %}
+                    <span class="badge bg-danger">
+                        Agotado
+                    </span>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <p>No hay productos registrados.</p>
+
+    {% endfor %}
+
+</div>
+
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+
+        {% if pagina.has_previous %}
+        <li class="page-item">
+            <a class="page-link"
+               href="?page={{ pagina.previous_page_number }}">
+                Anterior
+            </a>
+        </li>
+        {% endif %}
+
+        <li class="page-item active">
+            <span class="page-link">
+                {{ pagina.number }}
+            </span>
+        </li>
+
+        {% if pagina.has_next %}
+        <li class="page-item">
+            <a class="page-link"
+               href="?page={{ pagina.next_page_number }}">
+                Siguiente
+            </a>
+        </li>
+        {% endif %}
+
+    </ul>
+</nav>
+
+{% endblock %}
