@@ -10,6 +10,12 @@ Inicio
     Productos
 </h2>
 
+<input
+    type="search"
+    id="buscador"
+    class="form-control mb-4"
+    placeholder="Buscar producto...">
+
 <p class="text-muted">
     Total productos: {{ pagina.paginator.count }}
 </p>
@@ -22,9 +28,17 @@ Inicio
 
     {% for p in pagina %}
 
-    <div class="col-md-4 mb-4">
+    <div class="col-md-4 mb-4 producto-item"
+         data-nombre="{{ p.nombre }}">
 
         <div class="card shadow h-100">
+
+            {% if p.imagen %}
+            <img src="{{ p.imagen.url }}"
+                 class="card-img-top"
+                 alt="{{ p.nombre }}"
+                 style="height:250px; object-fit:cover;">
+            {% endif %}
 
             <div class="card-body">
 
@@ -33,6 +47,10 @@ Inicio
                 </h5>
 
                 <p class="card-text">
+                    {{ p.descripcion }}
+                </p>
+
+                <p class="fw-bold">
                     $ {{ p.precio }}
                 </p>
 

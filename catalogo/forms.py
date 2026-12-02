@@ -6,7 +6,14 @@ class ProductoForm(forms.ModelForm):
 
     class Meta:
         model = Producto
-        fields = ['nombre', 'descripcion', 'precio', 'disponible']
+
+        fields = [
+            'nombre',
+            'descripcion',
+            'precio',
+            'disponible',
+            'imagen'
+        ]
 
         widgets = {
             'nombre': forms.TextInput(attrs={

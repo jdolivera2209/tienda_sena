@@ -43,7 +43,10 @@ def detalle(request, pk):
 def crear(request):
 
     if request.method == 'POST':
-        form = ProductoForm(request.POST)
+        form = ProductoForm(
+             request.POST,
+             request.FILES
+)
 
         if form.is_valid():
 
